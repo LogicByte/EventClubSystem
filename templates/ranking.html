@@ -1,0 +1,24 @@
+<!-- Moon: display clubs ordered by membership performance. -->
+{% extends "base.html" %}
+{% block title %}Club Rankings{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Club pulse</p><h1>Performance rankings</h1><p class="muted">Average member scores, giving every club a clear signal of momentum.</p></section>
+<div class="panel table-wrap"><table class="data-table">
+    <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Club Name</th>
+            <th>Average Performance Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for club in rankings %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ club[0] }}</td>
+            <td><span class="tag">{{ "%.2f"|format(club[1]) }}/100</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table></div>
+{% endblock %}

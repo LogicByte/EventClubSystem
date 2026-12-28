@@ -1,0 +1,14 @@
+<!-- Rahman: login form for starting a student session. -->
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="panel auth-card">
+                <p class="eyebrow">Welcome back</p><h1>Log in</h1><p class="muted">Pick up where campus life left off.</p>
+                <form method="POST">
+                    <div class="form-group"><label class="form-label">University email</label><input type="email" name="email" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Password</label><input type="password" name="password" class="form-control" required></div>
+                    <button type="submit" class="button w-100 justify-content-center">Log in</button>
+                </form>
+                <p class="mt-4 text-center muted">New here? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+            </div></div>
+{% endblock %}

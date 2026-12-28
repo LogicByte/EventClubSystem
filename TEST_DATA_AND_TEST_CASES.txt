@@ -1,0 +1,649 @@
+EVENT & CLUB MANAGEMENT SYSTEM
+TEST DATA, DEMO CREDENTIALS, AND FEATURE TEST CASES
+======================================================================
+
+WEBSITE FUNCTIONALITY AND CONTROL MAP
+--------------------------------------
+The website is one shared event and club system with three interfaces. The
+logged-in user's Club_Membership.role determines the interface. Authorization
+is enforced by the backend as well as by the visible navigation controls.
+
+1. STUDENT INTERFACE
+    Applies to a student whose memberships contain no officer or system_admin
+    role.
+
+    Can view:
+    - All clubs, club categories, rankings, and all events.
+    - Events filtered by club, date, category, or venue location.
+    - Their own Student, Current_Student or Alumni data.
+    - Their own registrations and feedback.
+
+    Can do:
+    - Sign up, log in, log out, and update their own profile.
+    - Join a club once as a member.
+    - Register for an event, receive a ticket, or enter its waitlist.
+    - Cancel their own registered or waitlisted registration.
+    - Submit one rating and comment only after their attendance is marked
+       attended.
+
+    Cannot do:
+    - Create, edit, or delete events.
+    - Mark attendance, manage members, sponsors, or other students.
+    - View club reports or the system-admin dashboard.
+
+2. CLUB ADMIN / ORGANIZER INTERFACE
+    Applies to a student with role admin or organizer for a specific club.
+    Every action is restricted to that membership's club.
+
+    Can view:
+    - Their club, its events, venues, registrations, attendance, sponsors,
+       sponsorships, and event feedback.
+    - Club participation and financial reports.
+
+    Can do:
+    - Create, edit, and delete events for their club.
+    - Select venues and set event date, time, capacity, category, and status.
+    - View event registration lists and manage attendance as attended or
+       absent.
+    - View and manage the waitlist through registration status changes.
+    - Add sponsors and record sponsorship amounts for their events.
+    - View feedback and ratings for their events.
+    - View club-level Event Participation and Financial reports.
+
+    Additional admin role:
+    - A club admin may manage member roles and performance scores for their
+       own club.
+    - A club admin or organizer must never gain access to another club's
+       private management data.
+    - Neither club role may assign the system_admin role.
+
+3. SYSTEM ADMIN INTERFACE
+    Applies only to a Club_Membership row whose role is system_admin.
+    This is cross-club access and is not limited to the membership's club.
+
+    Can view and do:
+    - Full CRUD and administration for students, clubs, events, venues,
+       sponsors, feedback, registrations, and attendance.
+    - View and change all Club_Membership roles, including system_admin.
+    - Approve or manage clubs and club categories.
+    - View all financial data and the Financial Report across clubs.
+    - View Attendance Trends, Most Active, aggregated feedback, and all other
+       reports.
+    - Open the Admin Dashboard containing the cross-club totals and reports.
+
+4. FEATURE RULES
+    - Login creates a session containing student_id; logout clears it.
+    - Passwords are stored only as Werkzeug hashes, never plaintext.
+    - Registration is unique per student and event.
+    - A full event creates a waitlisted registration with no ticket code.
+    - Cancelling a registered place promotes the earliest waitlisted student.
+    - Attendance is stored in Registration.status; valid values include
+       registered, waitlisted, cancelled, attended, and absent.
+    - Feedback requires status attended, rating 1 through 5, and one feedback
+       row per student and event.
+    - Event popularity is recalculated after registration, cancellation,
+       attendance, and feedback changes.
+    - Venue/date/time conflicts prevent an event from being saved.
+    - Budget overspending alerts and expense/Allocated_amount tracking are not
+       testable until those entities are added to the database schema.
+
+5. TEST EXECUTION ORDER
+    Run the tests in this order so that later tests can use earlier records:
+    1. Start MySQL in XAMPP and run schema.sql.
+    2. Run `python seed.py` from the project directory.
+    3. Run `python -m pytest -q` for automated tests.
+    4. Run the manual cases below in a browser using the listed accounts.
+    5. Re-run `python seed.py` when a clean named test record is needed.
+
+======================================================================
+
+GROUP MEMBER FEATURE ALLOCATION
+-------------------------------
+The project can be divided among three group members. Each member owns three
+major feature areas and should implement, test, and document their assigned
+work. Shared integration testing should be completed after all parts are
+merged.
+
+GROUP MEMBER 1: AUTHENTICATION, STUDENT PROFILE, AND CLUBS
+1. Authentication and account security
+    - Implement signup, login, logout, password hashing, password changes,
+       session handling, and login validation.
+2. Student profile and subtype management
+    - Implement profile viewing/updating and Current_Student or Alumni data.
+    - Verify that students can update only their own records.
+3. Club browsing, joining, and rankings
+    - Implement club listing, club joining, duplicate-join prevention, and
+       performance rankings.
+    - Test student access and unauthorized management access.
+
+GROUP MEMBER 2: EVENTS, VENUES, AND REGISTRATIONS
+1. Event browsing and filtering
+    - Implement event listing and filtering by club, date, category, and
+       location.
+2. Event and venue management
+    - Implement event creation, editing, deletion, venue selection, capacity,
+       status, and venue/date/time conflict validation.
+    - Restrict event management to the correct club admin or organizer.
+3. Registration, waitlist, and attendance
+    - Implement registration, ticket generation, capacity limits, waitlisting,
+       cancellation, automatic waitlist promotion, and attendance updates.
+    - Verify that organizers manage only registrations for their own events.
+
+GROUP MEMBER 3: SPONSORS, FEEDBACK, REPORTS, AND ADMINISTRATION
+1. Sponsorship management
+    - Implement sponsor creation, sponsor-event linking, sponsorship amounts,
+       duplicate-link prevention, and sponsor display.
+2. Feedback and event analytics
+    - Implement attended-student feedback, rating validation, duplicate
+       prevention, feedback display, average ratings, and popularity updates.
+3. Role-based administration and reports
+    - Implement system_admin access, cross-club admin dashboard, club and
+       system reports, role assignment, and authorization checks.
+    - Verify club-admin scope and system-admin cross-club access.
+
+CONTRIBUTION OF EACH GROUP MEMBER
+---------------------------------
+GROUP MEMBER 1 CONTRIBUTION
+Group Member 1 developed the user account and student-facing foundation of
+the system. Their contribution includes authentication, secure password
+hashing, login and logout sessions, profile updates, password changes, and
+Current_Student or Alumni subtype management. They also implemented club
+browsing, club joining, duplicate membership prevention, and club performance
+rankings. Their testing responsibility is to verify that students can manage
+their own information while being prevented from accessing administrative
+records.
+
+GROUP MEMBER 2 CONTRIBUTION
+Group Member 2 developed the event participation workflow. Their contribution
+includes event discovery and filtering, event creation, editing and deletion,
+venue selection, event capacity, event status, and venue conflict validation.
+They also implemented student registration, ticket generation, waitlisting,
+registration cancellation, automatic waitlist promotion, and attendance
+management. Their testing responsibility is to verify capacity rules,
+registration state changes, attendance updates, and club-level event security.
+
+GROUP MEMBER 3 CONTRIBUTION
+Group Member 3 developed the financial, feedback, analytics, and administrative
+features. Their contribution includes sponsor management, sponsorship amounts,
+feedback and ratings, duplicate-feedback prevention, popularity calculations,
+club reports, the system-admin dashboard, cross-club reports, and role-based
+administration. Their testing responsibility is to verify feedback eligibility,
+report accuracy, system-admin privileges, and protection against unauthorized
+cross-club access.
+
+JOINT CONTRIBUTION
+All group members contributed to database integration, interface consistency,
+manual test execution, error handling, documentation, and final integration.
+Together they verified that the three interfaces use the same database while
+enforcing the correct permissions for each role.
+
+BACKEND CONTRIBUTION IN THREE PARTS
+------------------------------------
+BACKEND DEVELOPMENT
+The backend is developed using Python, Flask, SQLAlchemy, and MySQL. It
+handles database models, business logic, authentication, form processing,
+role-based authorization, CRUD operations, validation, and communication
+between the frontend and database. The backend ensures that each user can
+perform only the actions allowed by their role.
+
+BACKEND PART 1: ID 223201049, MD. ABID RAHMAN
+Feature group: Student Management
+1. Student: Implement the Student model and backend routes for registration,
+   login, password hashing, department, phone, and profile details.
+2. Current Student: Implement Current_Student records for semester and
+   academic program information, including profile update validation.
+3. Alumni: Implement Alumni records for passing year, organization, and
+   contact information, including switching between student subtypes.
+Backend responsibility: connect these models to MySQL through SQLAlchemy,
+protect student data with sessions and authorization, and test account and
+profile operations.
+
+BACKEND PART 2: ID 22101019, ZANNATUZZOHURA MOON
+Feature group: Club and Event Management
+1. Club: Implement club creation and club-category management.
+2. Club Membership: Implement join dates, member roles, assigned dates, and
+   performance scores, with club-scoped role authorization.
+3. Event and Venue: Implement event creation, dates, times, capacity,
+   categories, statuses, venue selection, filtering, and conflict checking.
+Backend responsibility: build the Club, Club_Membership, Event, and Venue
+models and routes, enforce organizer access to the correct club, and test
+club and event management workflows.
+
+BACKEND PART 3: ID 22101341, SUVRO SINGHA
+Feature group: Registration and Engagement
+1. Registration: Implement event registration, ticket codes, capacity,
+   waitlisting, cancellation, automatic waitlist promotion, attendance, and
+   registration status changes.
+2. Sponsor and Sponsorship: Implement sponsor details, event sponsorships,
+   sponsorship dates, sponsorship amounts, and duplicate-link validation.
+3. Feedback: Implement student comments, ratings, feedback submission dates,
+   attended-student validation, duplicate prevention, and rating validation.
+Backend responsibility: build the Registration, Sponsor, Sponsorship, and
+Feedback models and routes, update event popularity where required, and test
+the complete registration-to-attendance-to-feedback workflow.
+
+SHARED BACKEND INTEGRATION
+All three members contribute to SQL schema integration, Flask route
+registration, SQLAlchemy relationships, role-based access checks, error
+handling, automated tests, and final verification that all features use the
+same MySQL database.
+
+FRONTEND DEVELOPMENT CONTRIBUTION
+----------------------------------
+The frontend uses HTML templates, CSS, Bootstrap, and JavaScript. It provides
+responsive pages, forms, navigation, dashboards, validation messages, and
+role-based controls connected to the Flask backend.
+
+RAHMAN: STUDENT MANAGEMENT INTERFACE
+Rahman is responsible for the signup, login, logout, student dashboard,
+student profile, password-change, Current Student, and Alumni pages. This
+includes forms for department, phone, semester, academic program, passing
+year, organization, and contact information.
+
+MOON: CLUB AND EVENT MANAGEMENT INTERFACE
+Moon is responsible for the clubs, club membership, rankings, events, event
+details, event filters, venue selection, event creation/editing, and event
+management pages. This includes displaying club and event controls according
+to the user's role.
+
+SINGHA: REGISTRATION AND ENGAGEMENT INTERFACE
+Singha is responsible for registration, ticket, waitlist, cancellation,
+attendance, sponsor, sponsorship, feedback, rating, and report components.
+This includes displaying registration status, attendance actions, sponsor
+details, feedback forms, ratings, and engagement results.
+
+SHARED FRONTEND CONTRIBUTION
+All members contribute to the common navigation, responsive CSS design,
+Bootstrap components, flash messages, accessibility, browser testing, and
+integration of the three role-based interfaces.
+
+SHARED FINAL INTEGRATION CHECK
+------------------------------
+After individual work is complete, all three members should jointly verify:
+- The application starts with the documented Python dependencies and MySQL
+   database.
+- Each seeded account sees the correct interface and controls.
+- Students cannot access club-admin or system-admin operations.
+- Club admins and organizers cannot access another club's private data.
+- System admins can access all clubs and reports.
+- Database records, role restrictions, error messages, and test results are
+   consistent across all features.
+
+======================================================================
+
+DATABASE
+--------
+Database: event_club_db
+Host: 127.0.0.1
+Port: 3306
+User: root
+Password: blank by default in XAMPP
+
+The seed script adds records to the current database without deleting the
+existing records. It is repeatable: running it again does not duplicate the
+named test records.
+
+Run from the project folder:
+    python seed.py
+
+Start the application:
+    python app.py
+
+Open:
+    http://127.0.0.1:5000
+
+
+TEST ACCOUNTS ADDED BY seed.py
+------------------------------
+1. System administrator
+   Email: systemadmin@university.edu
+   Password: systemadmin1234
+   Role: system_admin in Test Technology Club
+   Can test: cross-club dashboard, reports, role assignment, and all admin
+   access.
+
+2. Club manager
+   Email: manager@university.edu
+   Password: manager1234
+   Role: admin in Test Technology Club
+   Can test: event CRUD, venue conflict, attendance, sponsorship,
+   member management, and all normal student actions.
+
+3. Organizer
+   Email: demo@university.edu
+   Password: demo1234
+   Role: organizer in Test Technology Club
+   Can test: event CRUD and normal student actions.
+
+4. Normal member
+   Email: member@university.edu
+   Password: member1234
+   Role: member in Test Technology Club
+   Can test: browsing, registration, cancellation, and authorization denial.
+
+5. Waitlisted member
+   Email: waitlisted@university.edu
+   Password: wait1234
+   Role: member in Test Arts Collective
+   Can test: waitlist behavior and normal student actions.
+
+Passwords are stored as Werkzeug password hashes in Student.password_hash.
+
+
+TEST CLUBS AND MEMBERSHIPS
+--------------------------
+- Test Technology Club
+  - manager@university.edu: admin, score 95
+  - demo@university.edu: organizer, score 88
+  - member@university.edu: member, score 76
+
+- Test Arts Collective
+  - waitlisted@university.edu: member, score 81
+
+The seed also keeps any clubs already present in the database.
+
+
+TEST VENUES
+-----------
+- Test Innovation Hall, floor 1, auditorium T101
+- Test Science Lab, floor 2, auditorium T202
+
+
+TEST EVENTS
+-----------
+1. Test Open Tech Meetup
+   Club: Test Technology Club
+   Future date, 50 seats, Technology category
+   Has Test Campus Partners sponsorship.
+
+2. Test Full Design Workshop
+   Club: Test Arts Collective
+   Future date, capacity 1, Workshop category
+   Has one registered student and one waitlisted student.
+   Has Test Lab Sponsor sponsorship.
+
+3. Test Completed Showcase
+   Club: Test Technology Club
+   Past date, status completed, Showcase category
+   Has demo@university.edu marked attended and one rating of 5.
+
+
+SEEDED REGISTRATION STATES
+--------------------------
+- member@university.edu -> Test Full Design Workshop -> registered
+  Ticket: TESTFULL1
+- waitlisted@university.edu -> Test Full Design Workshop -> waitlisted
+- demo@university.edu -> Test Completed Showcase -> attended
+  Ticket: TESTPAST1
+
+
+FEATURE TEST CASES
+======================================================================
+
+AUTH-01: Sign up
+Precondition: No account exists for the test email.
+Steps:
+1. Open /signup.
+2. Enter a new email, name, password, department, and phone.
+3. Submit the form.
+Expected: A Student row is created, the password is hashed, and the user is
+sent to login. Plaintext password must not appear in the database.
+
+AUTH-02: Login and logout
+Steps:
+1. Log in with manager@university.edu / manager1234.
+2. Confirm the username appears in navigation.
+3. Click Log out.
+Expected: Login creates a session containing student_id. Logout clears the
+session and protected actions require login again.
+
+EVENT-01: Browse and filter events
+Steps:
+1. Open Events.
+2. Filter by Test Technology Club, category Technology, a date, and
+   location Test Innovation Hall.
+Expected: Matching events are shown and nonmatching events are hidden.
+
+EVENT-02: Create an event as an authorized manager
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open Test Open Tech Meetup or the create-event page.
+2. Create an event for Test Technology Club using an available venue.
+Expected: Event row is created with the submitted name, date, time, venue,
+capacity, status, category, and popularity 0.
+
+EVENT-03: Reject unauthorized event creation
+Account: member@university.edu / member1234.
+Steps:
+1. Open /events/create or submit an event for Test Technology Club.
+Expected: Creation is denied. The member does not receive an edit/create
+control for that club.
+
+EVENT-04: Edit and delete an event
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open Test Open Tech Meetup.
+2. Edit its name, date, time, category, or capacity and save.
+3. Delete the test event using the delete action.
+Expected: Changes persist, then the event is removed. A normal member gets
+HTTP 403 for the edit/delete action.
+
+EVENT-05: Venue conflict
+Account: manager@university.edu / manager1234.
+Steps:
+1. Create an event at Test Innovation Hall, on the same date and time as
+   Test Open Tech Meetup.
+Expected: The event is rejected with a clear venue-booked message.
+
+REG-01: Normal registration and ticket
+Account: member@university.edu / member1234.
+Steps:
+1. Open Test Open Tech Meetup.
+2. Register.
+Expected: A Registration row has status registered and a unique ticket code.
+The same student cannot register twice.
+
+REG-02: Waitlisting
+Account: waitlisted@university.edu / wait1234.
+Steps:
+1. Open Test Full Design Workshop.
+2. Try to register if no prior registration exists.
+Expected: Because capacity is full, status is waitlisted and ticket_code is
+blank.
+
+REG-03: Cancellation and promotion
+Steps:
+1. Log in as member@university.edu and cancel the registered Test Full
+   Design Workshop registration, or use the existing registered test row.
+2. Check the waitlisted student's registration.
+Expected: The cancelled row becomes cancelled. The earliest waitlisted row
+becomes registered and receives a ticket code.
+
+REG-04: Attendance update
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open an event with registrations.
+2. Change a registration to attended or absent.
+Expected: Registration.status changes. No separate attendance table is used.
+
+CLUB-01: Join a club
+Account: member@university.edu / member1234.
+Steps:
+1. Open Clubs.
+2. Join a club where the student is not already a member.
+Expected: Club_Membership is created with role member and a join date.
+Joining again is rejected as a duplicate.
+
+CLUB-02: Manage membership
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open the manager's Test Technology Club member page.
+2. Change a member role to organizer or admin and edit the performance score.
+Expected: The membership row is updated. A non-manager receives HTTP 403.
+
+RANK-01: Club performance ranking
+Steps:
+1. Open Rankings.
+Expected: Clubs with memberships appear ordered by average
+performance_score, highest first.
+
+POP-01: Popularity score
+Steps:
+1. Register or cancel a registration for an event.
+2. Inspect the event detail page and Event.popularity_score.
+3. Add feedback to a permitted event.
+Expected: The stored score is recalculated using the documented fill-rate and
+feedback-rating formula. It remains a value from the 0-100 scale.
+
+SPON-01: Add and display sponsorship
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open Test Open Tech Meetup.
+2. Add a sponsor with name, email, contact, and amount.
+Expected: Sponsor and Sponsorship rows are created. The event detail page
+lists the sponsor and amount. A non-manager is denied.
+
+FEED-01: Submit feedback
+Account: demo@university.edu / demo1234.
+Steps:
+1. Open Test Completed Showcase, where the account is attended, or register
+   for another event.
+2. Submit a rating from 1 to 5 and a comment.
+Expected: One Feedback row is created and the event shows the feedback and
+average rating.
+
+FEED-02: Reject invalid or duplicate feedback
+Steps:
+1. Submit a rating of 0 or 6.
+2. Submit feedback a second time for the same event.
+Expected: Invalid rating is rejected. Duplicate feedback is rejected and no
+second Feedback row is created.
+
+PROFILE-01: Update a current-student profile
+Account: demo@university.edu / demo1234.
+Steps:
+1. Open Dashboard and select My profile.
+2. Change name, department, phone, current semester, and program.
+3. Save and reload the page.
+Expected: The Student row and Current_Student row contain the new values.
+The email and student_id remain unchanged.
+
+PROFILE-02: Change profile subtype to alumni
+Account: demo@university.edu / demo1234.
+Steps:
+1. Open My profile and choose Alumni.
+2. Enter passing year, current organization, and contact number.
+3. Save and reload the page.
+Expected: An Alumni row exists with the submitted values and the student's
+Current_Student row is removed. Selecting Current student again reverses this
+relationship without creating duplicate subtype rows.
+
+AUTH-03: Change password and verify session security
+Account: use a newly created test account.
+Steps:
+1. Change the password through the account/profile password control if
+available, then log out.
+2. Confirm the old password fails and the new password succeeds.
+3. Inspect Student.password_hash in the database.
+Expected: The password is never displayed or stored as plaintext, and an old
+session cannot be used after logout.
+
+ROLE-01: Student interface isolation
+Account: member@university.edu / member1234.
+Steps:
+1. Open Dashboard, Clubs, Events, and My profile.
+2. Confirm the student can browse, join, register, cancel, and update their
+own profile.
+3. Request `/events/create`, a manager's `/members` page, `/reports`, and
+`/admin` directly.
+Expected: Student controls are present. Protected management pages return
+HTTP 403 or redirect to login. No other student's private data is shown.
+
+ROLE-02: Organizer club scope
+Account: demo@university.edu / demo1234.
+Steps:
+1. Open Create event and confirm only Test Technology Club is selectable.
+2. Create or edit an event for Test Technology Club.
+3. Attempt to edit or delete an event belonging to Test Arts Collective by
+changing the event_id in the URL.
+Expected: Technology Club management succeeds. Arts Collective management is
+denied with HTTP 403. Organizer cannot assign roles or access system admin.
+
+ROLE-03: Club manager capabilities
+Account: manager@university.edu / manager1234.
+Steps:
+1. Create, edit, and delete a temporary event for Test Technology Club.
+2. Open the club member list and change a member's role and score.
+3. Mark a registration attended and add a sponsor to a Technology event.
+4. Try to assign system_admin to a member.
+Expected: The first three club-scoped actions succeed. Assigning
+system_admin is rejected. The manager cannot access Arts Collective data.
+
+ROLE-04: System-admin cross-club access
+Account: systemadmin@university.edu / systemadmin1234.
+Steps:
+1. Open Admin Dashboard and Reports.
+2. Confirm records and totals include both Test Technology Club and Test Arts
+Collective.
+3. Open events, clubs, members, sponsors, registrations, and feedback from
+both clubs.
+4. Assign and change a membership role, including system_admin, then verify
+the change in the database.
+Expected: All cross-club pages and permitted CRUD operations succeed. The
+system administrator is not limited to the club on their membership row.
+
+REPORT-01: Club participation report
+Account: manager@university.edu / manager1234.
+Steps:
+1. Open Club reports.
+2. Compare event totals, registrations, attended count, waitlisted count,
+and ratings with the Registration and Feedback tables for Test Technology
+Club.
+Expected: Only Technology Club events are included and all displayed totals
+match the database.
+
+REPORT-02: System financial and attendance reports
+Account: systemadmin@university.edu / systemadmin1234.
+Steps:
+1. Open Reports and Admin Dashboard.
+2. Compare sponsorship totals and event participation with all database rows.
+3. Confirm feedback averages include feedback from both clubs.
+Expected: Reports are cross-club, totals are consistent, and a normal member
+cannot open these pages.
+
+ERROR-01: Invalid and unauthorized requests
+Steps:
+1. Submit an invalid date, time, capacity, rating, or missing required name.
+2. Submit a duplicate registration, duplicate feedback, duplicate club join,
+and duplicate sponsorship link.
+3. Change IDs in protected URLs while logged in as member or organizer.
+Expected: The request is rejected with a useful message, no partial record is
+created, and the user cannot access data outside their permitted scope.
+
+REG-05: Complete registration-to-feedback workflow
+Accounts: member@university.edu and manager@university.edu.
+Steps:
+1. As member, register for Test Open Tech Meetup and confirm a ticket.
+2. As manager, mark that registration attended.
+3. As member, submit one rating and comment.
+4. Submit the same feedback again.
+Expected: The status transitions from registered to attended, feedback is
+accepted only after attendance, popularity changes, and the duplicate is
+rejected.
+
+
+DATABASE VERIFICATION QUERIES
+======================================================================
+Run these in the VS Code database extension or phpMyAdmin:
+
+SHOW TABLES;
+SELECT email, name FROM Student WHERE email LIKE '%@university.edu';
+SELECT club_name, club_category FROM Club WHERE club_name LIKE 'Test%';
+SELECT event_name, status, capacity, popularity_score FROM Event WHERE event_name LIKE 'Test%';
+SELECT student_id, event_id, status, ticket_code FROM Registration;
+SELECT student_id, event_id, rating, comment FROM Feedback;
+SELECT sponsor_name, email FROM Sponsor WHERE sponsor_name LIKE 'Test%';
+
+Expected schema tables remain exactly:
+Student, Current_Student, Alumni, Club, Club_Membership, Event, Venue,
+Registration, Sponsor, Sponsorship, Feedback.

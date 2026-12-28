@@ -1,0 +1,15 @@
+<!-- Singha: participation, attendance, feedback, and sponsorship summaries. -->
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Reporting</p><h1>{% if current_interface == 'system_admin' %}System reports{% else %}Club reports{% endif %}</h1><p class="muted">Participation, attendance, feedback, and sponsorship for the permitted scope.</p></section>
+<div class="profile-summary">
+    <div class="summary-card"><span class="label">Events</span><span class="value">{{ events|length }}</span></div>
+    <div class="summary-card"><span class="label">Registrations</span><span class="value">{{ registrations|length }}</span></div>
+    <div class="summary-card"><span class="label">Attended</span><span class="value">{{ registrations|selectattr('status', 'equalto', 'attended')|list|length }}</span></div>
+    <div class="summary-card"><span class="label">Average rating</span><span class="value">{{ '%.1f'|format((feedback|map(attribute='rating')|list|sum / feedback|length) if feedback else 0) }}/5</span></div>
+    <div class="summary-card"><span class="label">Sponsorship</span><span class="value">${{ '%.2f'|format(sponsorships|map(attribute='sponsorship_amount')|list|sum) }}</span></div>
+</div>
+<h2 class="mt-5">Event participation</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th>Event</th><th>Registrations</th><th>Attended</th><th>Waitlisted</th></tr></thead><tbody>{% for event in events %}<tr><td>{{ event.event_name }}</td><td>{{ event.registrations|length }}</td><td>{{ event.registrations|selectattr('status', 'equalto', 'attended')|list|length }}</td><td>{{ event.registrations|selectattr('status', 'equalto', 'waitlisted')|list|length }}</td></tr>{% else %}<tr><td colspan="4">No events in this scope.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

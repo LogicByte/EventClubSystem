@@ -1,0 +1,83 @@
+<!-- Moon: event details and management controls; Singha: engagement sections. -->
+{% extends "base.html" %}
+{% block title %}{{ event.event_name }}{% endblock %}
+{% block content %}
+<div class="detail-layout">
+    <div class="panel detail-main">
+        <span class="tag">{{ event.event_category or 'Campus event' }}</span>
+        <h1>{{ event.event_name }}</h1>
+        <p class="meta">{{ event.status|capitalize }} · {{ event.date }} at {{ event.time }}</p>
+        <p><strong>Date & Time:</strong> {{ event.date }} at {{ event.time }}</p>
+        <p><strong>Venue:</strong> {{ event.venue.location ~ ' (' ~ event.venue.auditorium_no ~ ')' if event.venue else 'TBA' }}</p>
+        {% if average_rating %}<p><strong>Average rating:</strong> {{ '%.1f'|format(average_rating) }}/5</p>{% endif %}
+        {% if is_admin %}
+            <a href="{{ url_for('events.edit_event', event_id=event.event_id) }}" class="btn btn-outline-primary btn-sm">Edit event</a>
+            <form method="POST" action="{{ url_for('events.delete_event', event_id=event.event_id) }}" class="d-inline" onsubmit="return confirm('Delete this event?')"><button class="btn btn-outline-danger btn-sm">Delete event</button></form>
+        {% endif %}
+        <div class="stat-row"><div class="stat"><strong>{{ event.capacity }}</strong><span>seats available</span></div><div class="stat"><strong>{{ event.popularity_score or 0 }}%</strong><span>popularity</span></div><div class="stat"><strong>{{ average_rating and ('%.1f'|format(average_rating)) or '—' }}</strong><span>average rating</span></div></div>
+
+        <hr>
+        <h4>Registration</h4>
+        {% if session.student_id %}
+            {% if user_reg %}
+                <p class="alert alert-info">Your Status: <strong>{{ user_reg.status }}</strong> 
+                {% if user_reg.ticket_code %} (Ticket: {{ user_reg.ticket_code }}) {% endif %}</p>
+                {% if user_reg.status in ['registered', 'waitlisted'] %}
+                    <form method="POST" action="{{ url_for('registrations.cancel', event_id=event.event_id) }}" class="d-inline" onsubmit="return confirm('Cancel registration?')"><button class="btn btn-danger btn-sm">Cancel Registration</button></form>
+                {% endif %}
+            {% else %}
+                <form method="POST" action="{{ url_for('registrations.register', event_id=event.event_id) }}"><button class="btn btn-success">Register for Event</button></form>
+            {% endif %}
+        {% else %}
+            <p>Please <a href="/login">login</a> to register.</p>
+        {% endif %}
+
+        {% if is_admin and event.registrations %}
+            <hr><h4>Attendance</h4>
+            {% for registration in event.registrations %}
+                <form method="POST" action="{{ url_for('registrations.update_attendance', event_id=event.event_id, student_id=registration.student_id) }}" class="d-flex gap-2 mb-2 align-items-center">
+                    <span class="flex-grow-1">Student #{{ registration.student_id }} ({{ registration.status }})</span>
+                    <select name="status" class="form-select form-select-sm w-auto"><option value="attended">Attended</option><option value="absent">Absent</option></select>
+                    <button class="btn btn-sm btn-outline-secondary">Save</button>
+                </form>
+            {% endfor %}
+        {% endif %}
+
+        <hr>
+        <h4>Sponsors</h4>
+        {% if session.student_id and is_admin %}
+            <a href="/sponsors/add/{{ event.event_id }}" class="btn btn-sm btn-outline-success mb-2">+ Add Sponsor</a>
+        {% endif %}
+        
+        {% if sponsors %}
+            <ul>{% for s in sponsors %}<li>{{ s[0].sponsor_name }} - ${{ s[1] }}</li>{% endfor %}</ul>
+        {% else %}<p>No sponsors yet.</p>{% endif %}
+
+
+
+        <hr>
+        <h4>Feedback & Ratings</h4>
+        {% if session.student_id and user_reg and user_reg.status == 'attended' %}
+            <form method="POST" action="/feedback/submit" class="mb-4">
+                <input type="hidden" name="event_id" value="{{ event.event_id }}">
+                <div class="mb-2">
+                    <label>Rating (1-5):</label>
+                    <select name="rating" class="form-select w-auto">
+                        <option value="5">5 - Excellent</option><option value="4">4 - Good</option>
+                        <option value="3">3 - Average</option><option value="2">2 - Poor</option>
+                        <option value="1">1 - Terrible</option>
+                    </select>
+                </div>
+                <div class="mb-2"><textarea name="comment" class="form-control" placeholder="Your comments..." required></textarea></div>
+                <button type="submit" class="btn btn-primary btn-sm">Submit Feedback</button>
+            </form>
+        {% endif %}
+        
+        {% for f in feedbacks %}
+            <div class="card mb-2"><div class="card-body p-2">
+                <strong>Rating: {{ f.rating }}/5</strong> - {{ f.comment }}
+            </div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
