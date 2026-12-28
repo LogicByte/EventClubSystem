@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# EventClubSystem
-=======
 # University Event and Club Management System
 
 **CSE 370 | Database Design Project | Team Project**
@@ -156,4 +153,3 @@ See [`CODE_NAVIGATION_BY_MEMBER.txt`](CODE_NAVIGATION_BY_MEMBER.txt) for impleme
 - No automated test suite or standalone seed script is present. The course notes reference `seed.py`, but that file is not included; demo-account setup runs from the application.
 - Some business rules are enforced in application logic rather than entirely by database constraints.
 - This is an academic project, not a production-ready service. Replace development defaults, review access controls, and add automated tests and database migrations before using real data.
->>>>>>> origin/Main
