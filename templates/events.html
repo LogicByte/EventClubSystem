@@ -1,0 +1,42 @@
+<!-- Moon: event search, filters, cards, and organizer event link. -->
+{% extends "base.html" %}
+{% block title %}Discover Events{% endblock %}
+{% block content %}
+<section class="page-heading toolbar">
+    <div><p class="eyebrow">Campus calendar</p><h1>Discover events</h1><p class="muted">Find the rooms, people, and ideas worth making time for.</p></div>
+    {% if session.student_id %}
+        <a href="{{ url_for('events.create_event') }}" class="button">Create an event <span>+</span></a>
+    {% endif %}
+</section>
+
+<!-- Search Filter Form -->
+<div class="panel filter-panel">
+        <form method="GET" class="row g-3">
+            <div>
+                <select name="club" class="form-select">
+                    <option value="">All Clubs</option>
+                    {% for club in clubs %}<option value="{{ club.club_id }}" {% if filters.get('club') == club.club_id|string %}selected{% endif %}>{{ club.club_name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div><input type="text" name="category" value="{{ filters.get('category', '') }}" class="form-control" placeholder="Category"></div>
+            <div><input type="date" name="date" value="{{ filters.get('date', '') }}" class="form-control"></div>
+            <div><input type="text" name="location" value="{{ filters.get('location', '') }}" class="form-control" placeholder="Location"></div>
+            <div><button type="submit" class="button">Filter</button></div>
+        </form>
+</div>
+
+<!-- Events List -->
+<div class="event-grid">
+    {% for event in events %}
+    <article class="panel event-card">
+        <span class="tag">{{ event.event_category or 'Campus event' }}</span>
+        <h3>{{ event.event_name }}</h3>
+        <p class="meta">{{ event.date }} · {{ event.time }}<br>{{ event.venue.location if event.venue else 'Venue to be announced' }}</p>
+        <p class="meta">{{ event.capacity }} seats · {{ event.popularity_score or 0 }}% popularity</p>
+        <a class="card-footer-link" href="{{ url_for('events.event_detail', event_id=event.event_id) }}">Open event details -></a>
+    </article>
+    {% else %}
+    <div class="panel p-4"><p class="muted mb-0">No events match those filters yet.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

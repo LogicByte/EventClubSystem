@@ -1,0 +1,15 @@
+<!-- Singha: cross-club totals visible only to system administrators. -->
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">System administration</p><h1>Admin dashboard</h1><p class="muted">Cross-club overview of the event system.</p></section>
+<div class="profile-summary">
+    <div class="summary-card"><span class="label">Students</span><span class="value">{{ students }}</span></div>
+    <div class="summary-card"><span class="label">Clubs</span><span class="value">{{ clubs }}</span></div>
+    <div class="summary-card"><span class="label">Events</span><span class="value">{{ events }}</span></div>
+    <div class="summary-card"><span class="label">Registrations</span><span class="value">{{ registrations }}</span></div>
+    <div class="summary-card"><span class="label">Feedback entries</span><span class="value">{{ feedback }}</span></div>
+    <div class="summary-card"><span class="label">Sponsorship total</span><span class="value">${{ '%.2f'|format(sponsorship_total or 0) }}</span></div>
+</div>
+<div class="d-flex gap-2 mt-4"><a class="button" href="{{ url_for('reports') }}">Open all reports</a><a class="button button-small" href="{{ url_for('events.list_events') }}">Manage events</a><a class="button button-small" href="{{ url_for('clubs.list_clubs') }}">Manage clubs</a></div>
+{% endblock %}

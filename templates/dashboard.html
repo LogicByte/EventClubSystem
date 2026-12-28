@@ -1,0 +1,66 @@
+<!-- Rahman: student dashboard showing the user's profile and memberships. -->
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-wrap">
+    <div class="dashboard-header">
+        <div>
+            <p class="eyebrow">Profile Dashboard</p>
+            <h1>{{ student.name }}</h1>
+        </div>
+        <span class="role-badge">{{ primary_role }}</span>
+    </div>
+
+    <div class="d-flex gap-2 mb-4 flex-wrap">
+        <a class="button button-small" href="{{ url_for('profile') }}">Update profile</a>
+        {% if current_interface == 'club_admin' %}
+            <a class="button button-small" href="{{ url_for('events.create_event') }}">Create event</a>
+            <a class="button button-small" href="{{ url_for('reports') }}">View club reports</a>
+        {% elif current_interface == 'system_admin' %}
+            <a class="button button-small" href="{{ url_for('admin_dashboard') }}">Open admin dashboard</a>
+        {% endif %}
+    </div>
+
+    <div class="profile-summary">
+        <div class="summary-card">
+            <span class="label">Full name</span>
+            <span class="value">{{ student.name }}</span>
+        </div>
+        <div class="summary-card">
+            <span class="label">Department</span>
+            <span class="value">{{ student.department or 'Not provided' }}</span>
+        </div>
+        <div class="summary-card">
+            <span class="label">Contact</span>
+            <span class="value">{{ student.phone or 'Not provided' }}</span>
+        </div>
+    </div>
+
+    <div class="summary-card" style="margin-bottom:1.5rem;">
+        <span class="label">Account details</span>
+        <div class="value" style="font-size:1rem; margin-top:.8rem; display:flex; flex-direction:column; gap:.4rem;">
+            <span><strong>Email:</strong> {{ student.email }}</span>
+            <span><strong>Current role:</strong> {{ primary_role }}</span>
+            <span><strong>Memberships:</strong> {{ memberships|length if memberships else 0 }} club(s)</span>
+        </div>
+    </div>
+
+    <h2>My club memberships</h2>
+    {% if memberships %}
+        <div class="membership-list">
+            {% for membership in memberships %}
+                <div class="membership-item">
+                    <span class="tag">{{ membership.role }}</span>
+                    <h3>{{ membership.club_name }}</h3>
+                    <p class="muted">{{ membership.club_category or 'General club membership' }}</p>
+                    <p><strong>Performance:</strong> {{ membership.performance_score or 0 }}%</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            You are not a member of any club yet. Browse clubs and join one to show up here.
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

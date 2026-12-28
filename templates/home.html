@@ -1,0 +1,19 @@
+<!-- Shared landing page linking visitors to the main website features. -->
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="home-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Campus, in motion</p>
+        <h1>Find your next <em>good reason</em> to show up.</h1>
+        <p class="hero-lede">Discover student-led events, join the clubs shaping campus life, and keep every registration in one place.</p>
+        <div class="hero-actions"><a class="button" href="{{ url_for('events.list_events') }}">Explore events <span>-></span></a><a class="text-link" href="{{ url_for('clubs.list_clubs') }}">Browse clubs</a></div>
+    </div>
+    <div class="hero-note"><span class="note-dot"></span><strong>University event desk</strong><small>Open for the semester</small></div>
+</section>
+<section class="quick-grid">
+    <a class="quick-card" href="{{ url_for('events.list_events') }}"><span class="quick-number">01</span><strong>Discover</strong><span>Search events by club, category, date, or venue.</span></a>
+    <a class="quick-card" href="{{ url_for('clubs.list_clubs') }}"><span class="quick-number">02</span><strong>Belong</strong><span>Find a club and make your place on campus.</span></a>
+    <a class="quick-card" href="{{ url_for('clubs.club_rankings') }}"><span class="quick-number">03</span><strong>See the pulse</strong><span>Compare club performance and momentum.</span></a>
+</section>
+{% endblock %}

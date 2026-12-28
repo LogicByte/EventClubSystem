@@ -1,0 +1,30 @@
+<!-- Moon: event create/edit form with venue and scheduling fields. -->
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Event' if edit else 'Create Event' }}{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Club operations</p><h1>{{ 'Edit event' if edit else 'Create an event' }}</h1><p class="muted">Give students the details they need to show up.</p></section>
+<div class="panel p-4"><form method="POST">
+    <div class="mb-3"><label class="form-label">Event name</label><input type="text" name="event_name" value="{{ event.event_name if event else '' }}" class="form-control" required></div>
+    <div class="mb-3">
+        <label class="form-label">Club</label><select name="club_id" class="form-select" required>
+            {% for club in clubs %}<option value="{{ club.club_id }}" {% if event and event.club_id == club.club_id %}selected{% endif %}>{{ club.club_name }}</option>{% else %}<option value="" disabled selected>No clubs available for your role</option>{% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Date</label><input type="date" name="date" value="{{ event.date.isoformat() if event and event.date else '' }}" class="form-control" required></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Time</label><input type="time" name="time" value="{{ event.time.strftime('%H:%M') if event and event.time else '' }}" class="form-control" required></div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Venue</label>
+        <select name="venue_id" class="form-select" required>
+            {% for venue in venues %}<option value="{{ venue.venue_id }}" {% if event and event.venue_id == venue.venue_id %}selected{% endif %}>{{ venue.location }} - {{ venue.auditorium_no }}</option>{% else %}<option value="" disabled selected>No venues available</option>{% endfor %}
+        </select>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label class="form-label">Capacity</label><input type="number" min="1" name="capacity" value="{{ event.capacity if event else '' }}" class="form-control" required></div>
+        <div class="col-md-6 mb-3"><label class="form-label">Category</label><input type="text" name="category" value="{{ event.event_category if event else '' }}" class="form-control"></div>
+    </div>
+    <button type="submit" class="btn btn-success">{{ 'Save Changes' if edit else 'Create Event' }}</button>
+    <a href="/events" class="btn btn-secondary">Cancel</a>
+</form></div>
+{% endblock %}

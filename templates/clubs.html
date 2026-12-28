@@ -1,0 +1,23 @@
+<!-- Moon: list clubs and show the current user's membership state. -->
+{% extends "base.html" %}
+{% block title %}Clubs{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Find your people</p><h1>Clubs on campus</h1><p class="muted">Join the communities turning interests into momentum.</p></section>
+<div class="club-grid">
+    {% for club in clubs %}
+    <article class="panel club-card">
+                <span class="tag">{{ club.club_category or 'Student community' }}</span>
+                <h3>{{ club.club_name }}</h3>
+                <p class="meta">A place to learn, contribute, and meet people who care about the same things.</p>
+                
+                {% if session.student_id %}
+                    {% if club.is_member %}
+                        <span class="tag">Member · {{ club.my_role }}</span>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('clubs.join_club', club_id=club.club_id) }}"><button class="button button-small">Join club</button></form>
+                    {% endif %}
+                {% endif %}
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

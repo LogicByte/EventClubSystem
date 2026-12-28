@@ -1,0 +1,143 @@
+EVENT & CLUB MANAGEMENT SYSTEM
+CODE NAVIGATION BY GROUP MEMBER
+================================
+
+Purpose
+-------
+This file shows where each member's backend and frontend work can be found.
+Line numbers refer to the current project version. Open the listed file and go
+to the stated line to read the feature comments and implementation.
+
+The names below identify the assigned contribution for presentation and
+understanding. Shared files are marked as shared even when one member leads a
+feature area.
+
+======================================================================
+MEMBER 1: ID 223201049 - MD. ABID RAHMAN
+Student Management
+======================================================================
+
+Backend
+-------
+app.py lines 23-43       Database connection selection and local fallback
+app.py lines 151-179      Student dashboard and membership display
+app.py lines 182-224      Profile, password, Current Student, and Alumni updates
+auth.py lines 1-69        Signup, login, password hashing, sessions, and logout
+models.py lines 12-37     Student, CurrentStudent, and Alumni database models
+utils.py lines 14-17      Reading the current logged-in student ID
+schema.sql lines 6-25     Student, Current_Student, and Alumni tables
+
+Frontend
+--------
+templates/login.html      Login form and session entry page
+templates/signup.html     New student account form
+templates/dashboard.html  Student dashboard and profile summary
+templates/profile.html    Student details, subtype, and password forms
+
+What to explain
+---------------
+Rahman's part creates and protects student accounts. It stores student
+information, hashes passwords, manages login sessions, and lets a student
+update their own profile or subtype without changing another user's data.
+
+======================================================================
+MEMBER 2: ID 22101019 - ZANNATUZZOHURA MOON
+Club and Event Management
+======================================================================
+
+Backend
+-------
+app.py lines 65-119       Shared demo account and club setup
+routes/clubs.py lines 10-25    Club listing and membership display
+routes/clubs.py lines 27-40    Joining a club and duplicate prevention
+routes/clubs.py lines 43-50    Club performance rankings
+routes/clubs.py lines 53-77    Member roles and performance score updates
+routes/events.py lines 10-30   Event browsing and filtering
+routes/events.py lines 33-50   Event details, venue, sponsors, and feedback view
+routes/events.py lines 53-101  Event creation, validation, and venue conflicts
+routes/events.py lines 104-132 Event editing and conflict checking
+routes/events.py lines 135-143 Event deletion with authorization
+models.py lines 39-84     Club, ClubMembership, Venue, and Event models
+schema.sql lines 27-61    Club, Venue, Club_Membership, and Event tables
+
+Frontend
+--------
+templates/clubs.html          Club list and join controls
+templates/club_members.html   Member roles and performance form
+templates/ranking.html        Club performance ranking page
+templates/events.html         Event filters and event cards
+templates/event_detail.html   Event details and organizer controls
+templates/create_event.html    Event and venue form
+
+What to explain
+---------------
+Moon's part manages the communities and their events. It allows students to
+browse and join clubs, while authorized organizers can create, edit, and delete
+events only for the club they manage. It also validates venues, schedules,
+capacity, and role permissions.
+
+======================================================================
+MEMBER 3: ID 22101341 - SUVRO SINGHA
+Registration and Engagement
+======================================================================
+
+Backend
+-------
+app.py lines 228-236      System-admin dashboard totals
+app.py lines 239-255      Club-scoped and cross-club reports
+routes/registrations.py lines 11-46  Registration, ticket, and waitlist logic
+routes/registrations.py lines 49-77  Cancellation and waitlist promotion
+routes/registrations.py lines 80-94  Attendance updates
+routes/sponsors.py lines 10-17       Sponsor form authorization
+routes/sponsors.py lines 20-48       Sponsor and sponsorship creation
+routes/feedback.py lines 10-47       Attendance, rating, and duplicate checks
+models.py lines 86-112     Registration, Sponsor, and Sponsorship models
+models.py lines 114-125    Feedback model
+utils.py lines 74-94       Event popularity calculation
+schema.sql lines 63-98    Registration, Sponsor, Sponsorship, and Feedback tables
+
+Frontend
+--------
+templates/event_detail.html     Registration, attendance, sponsor, and feedback sections
+templates/add_sponsor.html      Sponsor and sponsorship form
+templates/admin_dashboard.html  System-admin totals dashboard
+templates/reports.html          Participation and engagement reports
+
+What to explain
+---------------
+Singha's part manages what happens after students discover an event. It
+handles tickets, capacity, waitlists, cancellations, attendance, sponsors,
+ratings, feedback, popularity, and reports. It also protects the system-admin
+interface and keeps club reports limited to the correct club.
+
+======================================================================
+SHARED FILES: ALL GROUP MEMBERS
+======================================================================
+
+app.py lines 122-143      Blueprint registration and role context
+utils.py lines 19-72      Role checks and protected-page decorators
+models.py lines 1-10      SQLAlchemy database initialization
+schema.sql lines 1-3      Shared MySQL database setup
+routes/__init__.py         Route package marker
+static/style.css           Shared responsive visual design
+
+templates/base.html        Shared navigation, Bootstrap, flash messages, and layout
+templates/home.html         Shared public home page
+requirements.txt            Shared Python dependencies
+TEST_DATA_AND_TEST_CASES.txt  Shared feature rules, test cases, and contributions
+
+What to explain
+---------------
+The shared files connect all feature areas. Flask receives requests, route
+modules process them, SQLAlchemy reads and writes MySQL, and templates show the
+result. The role checks ensure that the same database can safely support the
+Student, Club Admin/Organizer, and System Admin interfaces.
+
+======================================================================
+READING ORDER FOR PRESENTATION
+======================================================================
+1. Start with app.py to explain application startup and route registration.
+2. Rahman reads auth.py, the student models, and profile templates.
+3. Moon reads routes/clubs.py, routes/events.py, and event templates.
+4. Singha reads registrations, sponsors, feedback, reports, and utils.py.
+5. Everyone reads schema.sql and base.html to explain shared integration.

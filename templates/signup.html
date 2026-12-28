@@ -1,0 +1,16 @@
+<!-- Rahman: signup form for creating a student account. -->
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="panel auth-card">
+                <p class="eyebrow">Make it yours</p><h1>Join UniEvents</h1><p class="muted">One account for every club, event, and campus connection.</p>
+                <form method="POST">
+                    <div class="form-group"><label class="form-label">University email</label><input type="email" name="email" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Full name</label><input type="text" name="name" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Password</label><input type="password" name="password" minlength="8" class="form-control" required></div>
+                    <div class="form-group"><label class="form-label">Department</label><input type="text" name="department" class="form-control"></div>
+                    <div class="form-group"><label class="form-label">Phone</label><input type="text" name="phone" class="form-control"></div>
+                    <button type="submit" class="button w-100 justify-content-center">Create account</button>
+                </form>
+            </div></div>
+{% endblock %}

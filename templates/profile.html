@@ -1,0 +1,50 @@
+<!-- Rahman: forms for student, current-student, alumni, and password data. -->
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">Student record</p><h1>My profile</h1></section>
+<form method="POST" class="panel form-panel">
+    <label class="form-label">Email</label>
+    <input class="form-control mb-3" value="{{ student.email }}" disabled>
+    <label class="form-label">Full name</label>
+    <input class="form-control mb-3" name="name" value="{{ student.name }}" required>
+    <label class="form-label">Department</label>
+    <input class="form-control mb-3" name="department" value="{{ student.department or '' }}">
+    <label class="form-label">Phone</label>
+    <input class="form-control mb-3" name="phone" value="{{ student.phone or '' }}">
+    <h2 class="mt-4">Change password</h2>
+    <label class="form-label">Current password</label>
+    <input class="form-control mb-3" type="password" name="current_password" autocomplete="current-password">
+    <label class="form-label">New password</label>
+    <input class="form-control mb-3" type="password" name="new_password" minlength="8" autocomplete="new-password">
+    <label class="form-label">Confirm new password</label>
+    <input class="form-control mb-3" type="password" name="confirm_password" minlength="8" autocomplete="new-password">
+    <label class="form-label">Student type</label>
+    <select class="form-select mb-3" name="subtype" id="subtype" onchange="toggleSubtype()">
+        <option value="current" {% if not alumni %}selected{% endif %}>Current student</option>
+        <option value="alumni" {% if alumni %}selected{% endif %}>Alumni</option>
+    </select>
+    <div id="current-fields" {% if alumni %}hidden{% endif %}>
+        <label class="form-label">Current semester</label>
+        <input class="form-control mb-3" type="number" name="current_semester" value="{{ current.current_semester if current else '' }}">
+        <label class="form-label">Program</label>
+        <input class="form-control mb-3" name="program" value="{{ current.program if current else '' }}">
+    </div>
+    <div id="alumni-fields" {% if not alumni %}hidden{% endif %}>
+        <label class="form-label">Passing year</label>
+        <input class="form-control mb-3" type="number" name="passing_year" value="{{ alumni.passing_year if alumni else '' }}">
+        <label class="form-label">Current organization</label>
+        <input class="form-control mb-3" name="current_organization" value="{{ alumni.current_organization if alumni else '' }}">
+        <label class="form-label">Contact number</label>
+        <input class="form-control mb-3" name="contact_no" value="{{ alumni.contact_no if alumni else '' }}">
+    </div>
+    <button class="button" type="submit">Save profile</button>
+</form>
+<script>
+function toggleSubtype() {
+    const alumni = document.getElementById('subtype').value === 'alumni';
+    document.getElementById('current-fields').hidden = alumni;
+    document.getElementById('alumni-fields').hidden = !alumni;
+}
+</script>
+{% endblock %}
